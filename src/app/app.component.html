@@ -1,0 +1,79 @@
+<div class="min-h-screen bg-gray-50 pb-20">
+
+  <header class="bg-red-600 py-8 shadow-md mb-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-4xl font-extrabold text-white text-center tracking-tight">
+        Pokédex <span class="text-yellow-400">Full Stack</span>
+      </h1>
+      <p class="text-red-100 text-center mt-2 font-medium">Angular + Quarkus + PostgreSQL</p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4">
+
+    <div class="max-w-xl mx-auto mb-12">
+      <div class="relative group">
+        <span class="absolute inset-y-0 left-0 pl-4 flex items-center">
+          <svg class="h-6 w-6 text-gray-400 group-focus-within:text-red-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          (input)="filtrar($event)"
+          placeholder="Pesquisar Pokémon..."
+          class="block w-full pl-12 pr-4 py-4 border-2 border-transparent rounded-2xl bg-white shadow-xl focus:ring-0 focus:border-red-500 transition-all outline-none text-lg font-medium"
+        >
+      </div>
+    </div>
+
+    <div *ngIf="pokemonsFiltrados.length === 0" class="text-center py-20">
+      <p class="text-3xl font-bold text-gray-300">Nenhum Pokémon encontrado... 🕵️</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div *ngFor="let p of pokemonsPaginados"
+           class="bg-white rounded-3xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden group">
+
+        <div class="bg-gray-100 p-8 flex justify-center items-center h-52 relative">
+          <span class="absolute top-2 right-4 text-gray-200 text-3xl font-black italic">#{{ p.pokedexNumber }}</span>
+          <img [src]="p.imageUrl" [alt]="p.name"
+               class="h-40 w-40 object-contain drop-shadow-xl group-hover:scale-110 transition-transform duration-300">
+        </div>
+
+        <div class="p-6 text-center">
+          <h3 class="text-2xl font-black text-gray-800 uppercase tracking-tight">{{ p.name }}</h3>
+          <div class="mt-3">
+            <span class="px-4 py-1 rounded-full text-xs font-bold bg-red-100 text-red-600 uppercase">{{ p.type }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="pokemonsFiltrados.length > 0" class="mt-16 flex items-center justify-center gap-6">
+
+      <button
+        (click)="mudarPagina(-1)"
+        [disabled]="paginaAtual === 1"
+        class="flex items-center gap-2 px-6 py-3 rounded-xl bg-white shadow-md border border-gray-100 font-bold text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-red-50 hover:text-red-600 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        Anterior
+      </button>
+
+      <span class="text-lg font-black text-gray-400">
+        {{ paginaAtual }} <span class="mx-1 text-gray-200">/</span> {{ totalPaginas }}
+      </span>
+
+      <button
+        (click)="mudarPagina(1)"
+        [disabled]="paginaAtual >= totalPaginas"
+        class="flex items-center gap-2 px-6 py-3 rounded-xl bg-white shadow-md border border-gray-100 font-bold text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-red-50 hover:text-red-600 transition-all">
+        Próximo
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </button>
+
+    </div>
+  </main>
+</div>
